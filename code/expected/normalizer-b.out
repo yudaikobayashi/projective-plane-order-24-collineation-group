@@ -1,0 +1,6 @@
+mode c3 n=8 q=7 k=2 cycles 3 3 vars=28 live=14 norm=1 sym=1
+nodes 84 solutions 6 verified 6 bad 0
+mode c3 n=10 q=9 k=8 cycles 2 2 2 2 vars=58 live=31 norm=1 sym=1
+nodes 7623 solutions 0 verified 0 bad 0
+mode c3 n=24 q=23 k=2 cycles 11 11 vars=60 live=30 norm=1 sym=1
+nodes 401562 solutions 0 verified 0 bad 0

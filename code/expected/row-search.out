@@ -1,0 +1,12 @@
+DONE n=8 T=1 R=0 starters_now=2 alive=1 nodes=16
+run finished: this session dead 1 alive 1
+n=8: both programs agree on every starter
+DONE n=12 T=1 R=0 starters_now=5 alive=0 nodes=23
+run finished: this session dead 5 alive 0
+n=12: both programs agree on every starter
+DONE n=16 T=1 R=0 starters_now=87 alive=1 nodes=13854
+run finished: this session dead 86 alive 1
+n=16: both programs agree on every starter
+DONE n=20 T=1 R=0 starters_now=1453 alive=0 nodes=18133778
+run finished: this session dead 1453 alive 0
+n=20: both programs agree on every starter

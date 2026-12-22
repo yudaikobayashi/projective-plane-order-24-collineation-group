@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below (attribution is required)."
+title: "The collineation group of a projective plane of order 24 with a homology of order 23"
+type: software
+authors:
+  - family-names: "Kobayashi"
+    given-names: "Yudai"
+    alias: "yudaikobayashi"
+abstract: "Let P be a projective plane of order 24 (none is known) that has a homology h of order 23. Then Aut P = <h>, cyclic of order 23. The proof is computer-assisted (four exhaustive searches, each by two programs, with controls). The main new step is by hand and holds for every even order n: if an abelian group of n-1 homologies with a common centre and axis commutes with an involutory elation, then every row of the normal form of the plane is a starter of the group. Whether a plane of order 24 with a homology of order 23 exists remains open. Derivations and programs were mostly made by AI (Claude, Anthropic) under the author's direction. Not peer reviewed."
+date-released: 2026-12-23
+url: "https://github.com/yudaikobayashi/projective-plane-order-24-collineation-group"
+repository-code: "https://github.com/yudaikobayashi/projective-plane-order-24-collineation-group"
+license:
+  - "CC-BY-4.0"
+  - "MIT"
+keywords:
+  - "projective plane"
+  - "order 24"
+  - "collineation group"
+  - "homology"
+  - "elation"
+  - "starter"
+  - "generalized conference matrix"
+preferred-citation:
+  type: generic
+  title: "The collineation group of a projective plane of order 24 with a homology of order 23"
+  authors:
+    - family-names: "Kobayashi"
+      given-names: "Yudai"
+  year: 2026
+  url: "https://github.com/yudaikobayashi/projective-plane-order-24-collineation-group"
+  notes: "Not peer reviewed"

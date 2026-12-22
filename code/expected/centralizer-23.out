@@ -1,0 +1,18 @@
+q=3 nodes=2 solutions=1
+q=5 nodes=4 solutions=0
+q=7 nodes=14 solutions=2
+q=11 nodes=132 solutions=0
+q=13 nodes=448 solutions=0
+q=17 nodes=5214 solutions=0
+q=19 nodes=17968 solutions=0
+q=23 nodes=213944 solutions=0
+mode c4r n=8 q=7 vars=3
+nodes 14 solutions 2 verified 2 bad 0
+mode c4r n=12 q=11 vars=5
+nodes 132 solutions 0 verified 0 bad 0
+mode c4r n=16 q=15 vars=7
+nodes 1610 solutions 2 verified 2 bad 0
+mode c4r n=20 q=19 vars=9
+nodes 17968 solutions 0 verified 0 bad 0
+mode c4r n=24 q=23 vars=11
+nodes 213944 solutions 0 verified 0 bad 0

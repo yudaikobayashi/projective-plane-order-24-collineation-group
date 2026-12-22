@@ -1,0 +1,9 @@
+canonical block sequences: 10
+n=8 B=3 T=3 a0 choices 2 phase1 leaves 4 (multiplier normalised: 1)
+n=8 B=3 T=3 leaves read 4 range [0,99) conflicts 0 RUN sols=2 nodes=168 est_mean=0.000e+00
+canonical block sequences: 8066
+n=19 B=4 T=5 a0 choices 4352 phase1 leaves 96 (multiplier normalised: 0)
+n=19 B=4 T=5 leaves read 96 range [0,9999) conflicts 0 RUN sols=12 nodes=1306503 est_mean=0.000e+00
+canonical block sequences: 44
+n=14 B=5 T=3 a0 choices 2 phase1 leaves 80 (multiplier normalised: 1)
+n=14 B=5 T=3 leaves read 80 range [0,99999) conflicts 0 RUN sols=0 nodes=905873 est_mean=0.000e+00

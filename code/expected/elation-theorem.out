@@ -1,0 +1,5 @@
+PG(2,4): Theorem 1.2 and formula (3) hold for all 3 elations
+PG(2,8): Theorem 1.2 and formula (3) hold for all 7 elations
+PG(2,16): Theorem 1.2 and formula (3) hold for all 15 elations
+PG(2,32): Theorem 1.2 and formula (3) hold for all 31 elations
+orders modulo 23: {2: 11, 3: 11, 5: 22, 7: 22, 11: 22, 13: 11, 17: 22, 19: 22, 601: 11}

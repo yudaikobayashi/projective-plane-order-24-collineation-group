@@ -1,0 +1,262 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The collineation group of a projective plane of order 24 with a homology of order 23},pdfauthor={Yudai Kobayashi},pdfsubject={Finite geometry; projective planes},pdfkeywords={projective plane, order 24, collineation group, homology, elation, starter, generalized conference matrix}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\repourl}{https://github.com/yudaikobayashi/projective-plane-order-24-collineation-group}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\PG}{\mathrm{PG}}
+\emergencystretch=2em
+
+\title{The collineation group of a projective plane of order 24\\ with a homology of order 23}
+\author{Yudai Kobayashi}
+\date{December 2026\\[4pt]\small Not peer reviewed. \url{\repourl}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\Pi$ be a projective plane of order $24$ (none is known) that has a homology $\psi$ of order $23$. We show that $\Aut\Pi=\langle\psi\rangle\cong\Z_{23}$. The proof is computer-assisted. The main new step is by hand and holds for every even order $n$: if an abelian group of $n-1$ homologies with a common centre and axis commutes with an involutory elation, then in the usual normal form the elation is one of the ``colour classes'', and each row of the normal form is a starter of the group. For $n=24$ this reduces the last open case to $68{,}882$ starters of $\Z_{23}$, each of which is excluded by a small search. Every computation was done by two programs, with positive and negative controls. Whether a plane of order $24$ with a homology of order $23$ exists remains open.
+\end{abstract}
+
+{\sloppy\noindent\textbf{How to cite.} Y.~Kobayashi, \emph{The collineation group of a projective plane of order 24 with a homology of order 23}, 2026, \url{\repourl} (not peer reviewed).\par}
+
+\section{Introduction and results}\label{s:intro}
+
+A \emph{homology} with centre $C$ and axis $a$ ($C\notin a$) of a projective plane is a collineation $\neq1$ fixing every point of $a$ and every line through $C$; an \emph{elation} is the same with $C\in a$. The homologies with given centre and axis form, with the identity, a group whose order divides $n-1$, where $n$ is the order of the plane. If the order is $n-1$ the plane is $(C,a)$-transitive; it is then the same thing as a generalized conference matrix, a balanced generalized weighing matrix $\mathrm{BGW}(n+1,n,n-1)$, over that group \cite{Jun,Ion}.
+
+The order $24$ passes the Bruck--Ryser condition and is not a prime power. For $n=24$ a homology of order $23$ makes the plane $(C,a)$-transitive.
+
+\begin{theorem}[main theorem; computer-assisted]\label{t:main}
+Let $\Pi$ be a projective plane of order $24$ with a homology $\psi$ of order $23$. Then $\Aut\Pi=\langle\psi\rangle\cong\Z_{23}$.
+\end{theorem}
+
+The theorem does not say whether such a plane exists. The step that makes the last case small enough is the following theorem, proved by hand in Section~\ref{s:elation}; the function $c$ is defined in Section~\ref{s:normal}.
+
+\begin{theorem}\label{t:const}
+Let $\Pi$ be a projective plane of even order $n>2$, and $H$ an abelian group of $n-1$ homologies (with $1$) with centre $C$ and axis $a$. Let $\sigma$ be an involutory elation commuting with every element of $H$. Then the centre $X$ of $\sigma$ is on $a$ and its axis is $CX$. Let $c$ be the normal form of $\Pi$ with respect to $X$ and $\rho$ the permutation of $V=a\setminus\{X\}$ induced by $\sigma$. Then $c(u,\rho u)$ is the same for all $u\in V$. After a translation of $c$ it is $0$, and then, for every $u\in V$, the $(n-2)/2$ pairs $\{c(u,x),c(u,\rho x)\}$, $x\ne u,\rho u$, form a starter of $H$: they partition $H\setminus\{0\}$, and their differences $\pm(c(u,x)-c(u,\rho x))$ cover $H\setminus\{0\}$ exactly once.
+\end{theorem}
+
+\section{The normal form}\label{s:normal}
+
+Let $n$ be even, $\Pi$ a plane of order $n$, and $H$ an abelian group, written additively, of $n-1$ homologies (with $1$) with centre $C$ and axis $a$. We write $v\mapsto v+h$ for the action of $h$. On each line $Cu$ $(u\in a)$ the $n-1$ points other than $C,u$ form one regular orbit; we choose a base point and write them as $(u,i)$, $i\in H$. The $n-1$ lines through $w\in a$ other than $a$ and $Cw$ form one regular orbit $\{m_w+t:t\in H\}$; for $u\ne w$ let $c(w,u)\in H$ be defined by $(u,c(w,u))\in m_w$. Then $m_w+t$ contains $(u,c(w,u)+t)$. For $w\neq w'$ the lines $m_w+t$ and $m_{w'}+t'$ meet in exactly one point, not on $a$, so
+\begin{equation}\label{e:diff}
+u\mapsto c(w,u)-c(w',u)\quad\text{is a bijection from } a\setminus\{w,w'\}\text{ to }H .
+\end{equation}
+Fix $X\in a$ and let $V=a\setminus\{X\}$, $|V|=n$. Changing the base points and base lines adds constants to the rows and columns of $c$, and we can reach $c(X,u)=c(w,X)=0$ for all $u,w\in V$.
+
+\begin{lemma}\label{l:normal}
+With this normalisation, for all $u\neq w$ in $V$:
+\begin{enumerate}
+\item[(N1)] $x\mapsto c(u,x)$ is a bijection from $V\setminus\{u\}$ to $H$;
+\item[(N2)] $x\mapsto c(u,x)-c(w,x)$ is a bijection from $V\setminus\{u,w\}$ to $H\setminus\{0\}$;
+\item[(N3)] $c(u,w)=c(w,u)$.
+\end{enumerate}
+The properties are preserved if a constant is added to all $c(u,w)$ $(u,w\in V)$, and if an automorphism of $H$ is applied to $c$; both only change the labelling.
+\end{lemma}
+\begin{proof}
+(N1) is \eqref{e:diff} for the rows $X$ and $u$; (N2) is \eqref{e:diff} for the rows $u,w$, where the column $X$ gives the difference $0$. The sum of all elements of $H$ is $0$, as $|H|$ is odd. By (N1), $\sum_{x\ne u,w}c(u,x)=-c(u,w)$ and $\sum_{x\neq u,w}c(w,x)=-c(w,u)$, and by (N2) the two are equal. For the last sentence, add the constant to the labels on the lines $Cu$, $u\in V$, and change the base line $m_X$ accordingly.
+\end{proof}
+
+\begin{lemma}\label{l:coll}
+Let $H=\langle\psi\rangle\cong\Z_g$ and let $\alpha$ be a collineation with $\alpha\psi\alpha^{-1}=\psi^k$ that fixes $X$. Then $\alpha$ fixes $C$ and $a$, and the permutation $\rho$ of $V$ induced by $\alpha$ satisfies $c(\rho w,\rho u)=k\,c(w,u)+\kappa$ for all $u\ne w$ in $V$, with a constant $\kappa$.
+\end{lemma}
+\begin{proof}
+$C$ is the only fixed point of $\psi$ not on $a$ and $a$ the only fixed line not through $C$. Write $\alpha(u,i)=(\rho u,ki+s_u)$ and $\alpha(m_w)=m_{\rho w}+t_w$, where $\rho X=X$. Comparing the points on $C\rho u$ gives $c(\rho w,\rho u)+t_w=k\,c(w,u)+s_u$ for $u\neq w$ in $a$. For $u=X$ this is $t_w=s_X$ $(w\in V)$, for $w=X$ it is $s_u=t_X$ $(u\in V)$. So $\kappa=t_X-s_X$.
+\end{proof}
+
+From now on, until Section~\ref{s:elation}, $n=24$, $\psi$ is a homology of order $23$ with centre $C$ and axis $a$, and $N$ and $Z$ are the normaliser and the centraliser of $\langle\psi\rangle$ in $\Aut\Pi$. A homology with centre $C$ and axis $a$ is in $\langle\psi\rangle$, so $Z/\langle\psi\rangle$ acts faithfully on the $25$ points of $a$. As $24$ is not a square, every involution of $\Pi$ is an elation \cite{Baer}.
+
+\section{The normaliser of \texorpdfstring{$\langle\psi\rangle$}{<psi>}: arguments by hand}\label{s:hand}
+
+\begin{lemma}\label{l:cent}
+Let $\alpha\in Z$ have order prime to $23$ and fix a point $X\in a$. Then $\alpha^2=1$, and if $\alpha\neq1$ then $\alpha$ is an elation with centre $X$ and axis $CX$. In particular $Z$ has no elements of prime order $3,7,11,13,17,19$, and an element of order $5$ of $Z$ has no fixed point on $a$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{l:coll} with $k=1$, $c(\rho u,\rho w)=c(u,w)+\kappa$. The order $m$ of $\rho$ is prime to $23$ and $m\kappa=0$, so $\kappa=0$. Then, with (N3), for $u\in V$ with $\rho u\neq u$,
+$c(u,\rho u)=c(\rho^{-1}u,u)=c(u,\rho^{-1}u)$, and (N1) gives $\rho u=\rho^{-1}u$. So $\rho^2=1$, $\alpha^2$ is trivial on $a$ and $\alpha^2\in\langle\psi\rangle$, so $\alpha^2=1$. If $\alpha\ne1$ it is an elation. Its centre and axis are fixed by $\psi$. The axis is not $a$, as $C$ is fixed; so it passes through $C$. The centre is not $C$, as $a$ is a fixed line and not the axis; so it is on $a$ and on the axis, and it is the only fixed point on $a$. The last statement holds because $25$ is not divisible by the primes listed, and an element of order $5$ is not an involution.
+\end{proof}
+
+\begin{lemma}\label{l:invert}
+No element of $N$ of $2$-power order inverts $\psi$.
+\end{lemma}
+\begin{proof}
+Let $z$ be such an element. If $z$ is an involution, it is an elation fixing $C$ and $a$, and as in the previous proof its axis is $CX$ for some $X\in a$. On the points of $CX$ we have $\psi=z\psi z=\psi^{-1}$, a contradiction. Otherwise $z^2\neq1$ is in $Z$, and since $25$ is odd it has a fixed point on $a$; by Lemma~\ref{l:cent}, $z^2$ is an elation with some axis $CX$, $X\in a$, and $z$ has order $4$. The fixed points of $z$ are on $CX$: they are $C$, $X$, and exactly one of the other $23$ points, on which $z$ acts as $i\mapsto-i+s$. So $z$ has $3$ fixed points, $11$ cycles of length $2$ and $(601-25)/4=144$ cycles of length $4$; the number of cycles of even length is $m=155$, which is odd. This contradicts the next lemma.
+\end{proof}
+
+\begin{lemma}\label{l:parity}
+Let $z$ be a collineation of a projective plane of order $n$, $n$ not a square. Then the number $m$ of point cycles of $z$ of even length is even.
+\end{lemma}
+\begin{proof}
+This is a case of the method of Hughes \cite{HugT}. All powers of $z$ fix equally many points and lines, so $z$ has the same cycle lengths on points and on lines. Let $A$ be the incidence matrix as a linear map from $\Q^{\text{lines}}$ to $\Q^{\text{points}}$; $A^{\mathsf T}A=nI+J$, and $A$ commutes with $z$. The $(-1)$-eigenspaces of $z$ on both sides have as bases the alternating sums over the cycles of even length, with the same Gram matrix $D$ (the diagonal matrix of the cycle lengths) after matching the cycles. $J$ vanishes there. If $B$ is the matrix of $A$ on these spaces, $B^{\mathsf T}DB=nD$, so $(\det B)^2=n^m$, and $m$ is even as $n$ is not a square.
+\end{proof}
+
+\section{The normaliser of \texorpdfstring{$\langle\psi\rangle$}{<psi>}: three computations}\label{s:comp}
+
+\begin{proposition}[computation]\label{p:eleven}
+$N$ has no element of order $11$.
+\end{proposition}
+\begin{proof}
+Let $r$ be one. By Lemma~\ref{l:cent} $r\notin Z$, so $r$ acts on $\langle\psi\rangle$ as an automorphism of order $11$; replacing $r$ by a power, $r\psi r^{-1}=\psi^2$. On $a$, $r$ has $3$, $14$ or $25$ fixed points. On each fixed line through $C$, $r$ acts as $i\mapsto2i+s$ and has exactly one fixed point besides $C$ and the point on $a$. So with $14$ or $25$ fixed points on $a$, the fixed points would form a subplane of order $13$ or the whole plane, which is impossible ($13^2>24$). So there are three fixed points on $a$ and two $11$-cycles. Take one of the fixed points as $X$. In Lemma~\ref{l:coll}, $k=2$, and as $k-1$ is a unit we get $\kappa=0$ by adding a constant to $c$. So $c(\rho u,\rho w)=2c(u,w)$, where $\rho$ has two fixed points and two $11$-cycles on $V$. An exhaustive search over the functions $c$ with (N1)--(N3) and this invariance has no solution.
+\end{proof}
+
+\begin{proposition}[computation]\label{p:sylow}
+$\langle\psi\rangle$ is a Sylow $23$-subgroup of $\Aut\Pi$.
+\end{proposition}
+\begin{proof}
+Otherwise $\langle\psi\rangle$ is properly contained in its normaliser in a Sylow subgroup, and since $23\nmid22$ there is a $23$-element $\beta\in Z\setminus\langle\psi\rangle$; its image in $Z/\langle\psi\rangle$ acts faithfully on the $25$ points of $a$, so $\beta$ has a $23$-cycle and exactly two fixed points $X,Y$ on $a$, and $\beta^{23}\in\langle\psi\rangle$. In the notation of the proof of Lemma~\ref{l:coll}, $\beta$ acts on $CX$ as $i\mapsto i+s_X$, so $\beta^{23}$ is trivial on $CX$ and $\beta^{23}=1$. We have $c(\rho u,\rho w)=c(u,w)+\kappa$. Here $\kappa\neq0$, since otherwise the proof of Lemma~\ref{l:cent} gives $\rho^2=1$; multiplying $c$ by a unit, $\kappa=1$. Label the $23$-cycle by $\Z_{23}$ so that $\rho p=p+1$ and $c(Y,p)=p$. Then $c(p,p+d)=g(d)+p$ for a function $g$ on $\Z_{23}\setminus\{0\}$, and (N3) says $g(-d)=g(d)-d$. So $c$ is given by $g(1),\dots,g(11)$. An exhaustive search shows that no choice satisfies (N1) and (N2).
+\end{proof}
+
+\begin{proposition}[computation]\label{p:five}
+$Z$ has no element of order $5$.
+\end{proposition}
+\begin{proof}
+Let $\tau$ be one. By Lemma~\ref{l:cent} it has five $5$-cycles on $a$. Number the points of $a$ as $(i,t)$, $0\le i\le4$, $t\in\Z_5$, with $\tau(i,t)=(i,t+1)$. Choosing base points and base lines for $t=0$ and carrying them along with $\tau$, we get (without the normalisation of Lemma~\ref{l:normal}, i.e.\ with \eqref{e:diff} only) $c((i,t),(j,s))=\varphi_{ij}(s-t)$, where $\varphi_{ii}(0)$ is undefined. The remaining choices allow $\varphi_{i0}(0)=\varphi_{0j}(0)=0$ $(i,j\geq1)$ and $\varphi_{00}(1)=0$.
+
+Then $c$ is symmetric: $\varphi_{ij}(s)=\varphi_{ji}(-s)$. Indeed, normalising with respect to $X=(0,0)$ and applying (N3) gives $c(w,u)-c(u,w)=f(w)-f(u)$ with $f(w)=c(w,X)-c(X,w)$, $f(X)=0$. By $\tau$-invariance $f(\tau w)-f(w)$ is a constant $\kappa$, with $5\kappa=0$, so $\kappa=0$ and $f$ is constant on the cycles of $\tau$; and $f((i,0))=\varphi_{i0}(0)-\varphi_{0i}(0)=0$. In particular $(\varphi_{00}(1),\dots,\varphi_{00}(4))=(0,x,x,0)$. The differences of the rows $(0,0)$ and $(0,1)$ in the columns $(0,2)$ and $(0,3)$ are $x$ and $0$, so $x\neq0$, and we multiply by a unit to get $x=1$.
+
+\emph{Step 1.} By \eqref{e:diff} for the rows $(0,0)$ and $(0,\delta)$, $\delta=1,2$, the differences $\varphi_{0j}(s+\delta)-\varphi_{0j}(s)$ (all $j$, $s$ where defined) cover $\Z_{23}$ exactly once. Changing the numbering within the cycles $1,\dots,4$ (which replaces $\varphi_{0j}(s)$ by $\varphi_{0j}(s+r)-\varphi_{0j}(r)$) and permuting these cycles, there are $352$ possibilities for the functions $\varphi_{0j}$. \emph{Step 2.} For each of them an exhaustive search for the remaining $\varphi_{ij}$ shows that \eqref{e:diff} cannot be satisfied. (One can save work: replacing $\tau$ by $\tau^k$, and multiplying by $-1$ if $k=2,3$ to restore $(\varphi_{00}(s))=(0,1,1,0)$, permutes the $352$ cases, with $100$ orbits. One of the two programs treats all $352$ cases, the other one case from each orbit.)
+\end{proof}
+
+\begin{corollary}\label{c:norm}
+$N=Z=\langle\psi\rangle\times S$, where $S$ is an elementary abelian $2$-group, trivial or consisting of $1$ and involutory elations.
+\end{corollary}
+\begin{proof}
+$N/Z$ embeds in the cyclic group $\Aut\Z_{23}$ of order $22$. If $11$ divides $|N/Z|$, some element $r$ of $N$ of $11$-power order induces an automorphism of order $11$; $r^{11}\in Z$ is $1$ by Lemma~\ref{l:cent}, contrary to Proposition~\ref{p:eleven}. If $2$ divides $|N/Z|$, some $2$-element inverts $\psi$, contrary to Lemma~\ref{l:invert}. So $N=Z$. A prime divisor of $|Z|$ is at most $25$, since $Z/\langle\psi\rangle$ acts faithfully on $25$ points; it is $2$ or $23$ by Lemma~\ref{l:cent} and Proposition~\ref{p:five}, and $\langle\psi\rangle$ is a central Sylow subgroup of $Z$. By Schur--Zassenhaus $Z=\langle\psi\rangle\times S$ with a $2$-group $S$, and since $25$ is odd every element of $S$ has a fixed point on $a$; Lemma~\ref{l:cent} applies.
+\end{proof}
+
+\section{Elations commuting with the homology group: proof of Theorem~\ref{t:const}}\label{s:elation}
+
+\begin{proof}[Proof of Theorem~\ref{t:const}]
+Centre and axis of $\sigma$ are fixed by $H$, and $\sigma$ fixes $C$ and $a$. As in the proof of Lemma~\ref{l:cent}, the axis is $CX$ and the centre is $X$ for some $X\in a$. So $X$ is the only fixed point of $\sigma$ on $a$, and $\rho$ has no fixed point on $V$. The proof of Lemma~\ref{l:coll} applies (with $k=1$ and $H$ abelian), and $2\kappa=0$ gives $\kappa=0$:
+\begin{equation}\label{e:inv}
+c(\rho u,\rho w)=c(u,w)\qquad(u\neq w\text{ in }V).
+\end{equation}
+Put $e(u)=c(u,\rho u)=e(\rho u)$. Let $R=\F_2[H]$, written with $x^h$ for $h\in H$; let $\Phi=\sum_{h\in H}x^h$, and let $\overline{\phantom{x}}$ be the involution $x^h\mapsto x^{-h}$ of $R$. Let $U$ run through the $n/2$ pairs $\{u,\rho u\}$, choose $u\in U$ and $w\in W$ for each pair, and define the $n/2\times n/2$ matrix $M$ over $R$ by
+\[
+M_{UU}=x^{e(u)},\qquad M_{UW}=x^{c(u,w)}+x^{c(u,\rho w)}\quad(U\neq W).
+\]
+By \eqref{e:inv} and (N3), $M$ is symmetric and does not depend on the choices.
+
+\emph{Step 1: $M\overline M=\Phi I$.} Let $K$ be the $V\times V$ matrix over $R$ with entries $x^{c(u,w)}$ and diagonal $0$. By (N2) and (N1), $(K\overline K^{\mathsf T})_{uw}=\Phi+1$ for $u\ne w$, and $(K\overline K^{\mathsf T})_{uu}=n-1=1$. Then $(M\overline M)_{UW}=(M\overline M^{\mathsf T})_{UW}=(K\overline K^{\mathsf T})_{uw}+(K\overline K^{\mathsf T})_{u,\rho w}$, by \eqref{e:inv}. For $U\neq W$ this is $0$, for $U=W$ it is $1+\Phi+1=\Phi$.
+
+\emph{Step 2.} Let $\chi:R\to\overline{\F}_2$ be the homomorphism of a nontrivial character of $H$ into $\overline{\F}_2^{\,*}$. Then $\chi(\Phi)=0$, so $\chi(M)\chi(\overline M)=0$. Fix $W$ and let $v$ be the column $W$ of $\chi(\overline M)$. Since $\chi(M)$ is symmetric and the characteristic is $2$, the terms off the diagonal cancel in pairs, and
+\[
+0=v^{\mathsf T}\chi(M)v=\sum_U\chi(M_{UU})\,v_U^2 .
+\]
+Here $v_U^2=\chi(\overline{M_{UW}})^2$ is $\chi(x^{-2c(u,w)}+x^{-2c(u,\rho w)})$ for $U\neq W$ and $\chi(x^{-2e(w)})$ for $U=W$. This holds for every $\chi\neq1$; replacing $\chi$ by $\chi^{-1}$ we see that
+\[
+P_W=x^{e(w)}+\sum_{U\neq W}\bigl(x^{2c(u,w)-e(u)}+x^{2c(u,\rho w)-e(u)}\bigr)\in R
+\]
+is mapped to $0$ by all nontrivial characters. As $|H|$ is odd, $R$ is semisimple and $P_W\in\{0,\Phi\}$. The number of terms of $P_W$ is $n-1$, which is odd, so $P_W=\Phi$. So the $n-1$ exponents are the $n-1$ elements of $H$, each once. In terms of $V$: for each $w\in V$,
+\begin{equation}\label{e:bij}
+x\mapsto 2c(w,x)-e(x)\quad\text{is a bijection from }V\setminus\{w\}\text{ to }H .
+\end{equation}
+(For $x=\rho w$ the value is $e(w)$; for the pair $U=\{u,\rho u\}$ use $c(w,\rho u)=c(u,\rho w)$.)
+
+\emph{Step 3.} Sum \eqref{e:bij} over $x$. The sum of the elements of $H$ is $0$, and so is $\sum_{x\neq w}c(w,x)$ by (N1). So $\sum_{x\ne w}e(x)=0$, i.e.\ $e(w)=\sum_{x\in V}e(x)$, which does not depend on $w$. By Lemma~\ref{l:normal} we can add a constant to $c$ so that $e=0$. Then for $u\in V$ the values $c(u,x)$, $x\neq u,\rho u$, are the nonzero elements of $H$ by (N1), and for these $x$, $c(u,x)-c(\rho u,x)=c(u,x)-c(u,\rho x)$ by \eqref{e:inv}, so (N2) for the rows $u,\rho u$ says that these differences are the nonzero elements of $H$.
+\end{proof}
+
+\begin{remark}
+The relation $v^{\mathsf T}Mv=\sum M_{UU}v_U^2$ for a symmetric matrix in characteristic $2$ is also the core of Baer's theorem that the absolute points of a polarity of a plane of even order $n$ with exactly $n+1$ absolute points are collinear \cite{BaerPol}. By (N3) the plane has the polarity $\theta$: $(u,i)\leftrightarrow m_u-i$, $C\leftrightarrow a$, $u\leftrightarrow Cu$, and $\theta\sigma$ is a polarity as well, with absolute points $X$ and one point on each line $Cu$, $u\in V$. Applying Baer's theorem to $\theta\sigma$ gives a second proof that $e$ is constant. In $\PG(2,2^k)$ one has $V=\F_{2^k}$, $c(x,y)=\log(x+y)$, $\rho x=x+s$ and $e=\log s$.
+\end{remark}
+
+\section{No elation commutes with \texorpdfstring{$\psi$}{psi}}\label{s:search}
+
+\begin{proposition}[computation]\label{p:elation}
+A projective plane of order $24$ with a homology $\psi$ of order $23$ has no involutory elation commuting with $\psi$. So $S=1$ in Corollary~\ref{c:norm}.
+\end{proposition}
+\begin{proof}
+Let $\sigma$ be one, and take $c$ and $\rho$ as in Theorem~\ref{t:const}, with $c(u,\rho u)=0$ for all $u$. Fix $u_0\in V$ and $u_1=\rho u_0$. The pairs $\{c(u_0,x),c(u_0,\rho x)\}$ are a starter $T$ of $\Z_{23}$. Multiplying $c$ by a unit of $\Z_{23}$ replaces $T$ by its multiple, so we can assume that $T$ is in a fixed list of representatives of the starters of $\Z_{23}$ under multiplication by $\Z_{23}^*$. There are $1{,}515{,}283$ starters and $68{,}882$ representatives.
+
+Number the pairs of $T$ as $\{a_k,b_k\}$, $0\leq k\leq10$, $a_k<b_k$, and the points of $V\setminus\{u_0,u_1\}$ as $x_k,x_k'=\rho x_k$ with $c(u_0,x_k)=c(u_1,x_k')=a_k$, $c(u_0,x_k')=c(u_1,x_k)=b_k$. Choose $k$ and put $w=x_k$, $\alpha=a_k$, $\beta=b_k$, and $h(x)=c(w,x)$ for the $20$ points $x\neq u_0,u_1,w,\rho w$. Then:
+\begin{enumerate}
+\item[(i)] the values $h(x)$ are the elements of $\Z_{23}\setminus\{0,\alpha,\beta\}$, each once, by (N1), as $c(w,u_0)=\alpha$, $c(w,u_1)=\beta$, $c(w,\rho w)=0$;
+\item[(ii)] the values $c(u_0,x)-h(x)$ are the elements of $\Z_{23}\setminus\{0,\pm\beta\}$, each once, by (N2) for $u_0,w$; the columns $u_1$ and $\rho w$ contribute $-\beta$ and $\beta$;
+\item[(iii)] the values $c(u_1,x)-h(x)$ are the elements of $\Z_{23}\setminus\{0,\pm\alpha\}$, each once, by (N2) for $u_1,w$; the columns $u_0$ and $\rho w$ contribute $-\alpha$ and $\alpha$;
+\item[(iv)] the values $h(x)-h(\rho x)$ are the elements of $\Z_{23}\setminus\{0,\pm(\alpha-\beta)\}$, each once, by (N2) for $w,\rho w$; the columns $u_0,u_1$ contribute $\pm(\alpha-\beta)$.
+\end{enumerate}
+These conditions involve only $T$, $k$ and $h$. An exhaustive search shows that for every one of the $68{,}882$ representatives there is an index $k$ for which no function $h$ satisfies (i)--(iv).
+\end{proof}
+
+Conditions (i)--(iv) are only a part of the conditions on $c$; this is harmless, since the search finds that already this part cannot be satisfied. If the indices are tried in the order $0,1,2,\dots$, the first $k$ without a solution is $0$, $1$, $2$, $3$ for $67{,}024$, $1{,}803$, $52$, $3$ representatives.
+
+\section{Proof of Theorem~\ref{t:main}}\label{s:assembly}
+
+By Corollary~\ref{c:norm} and Proposition~\ref{p:elation}, $N=\langle\psi\rangle$. By Proposition~\ref{p:sylow} $\langle\psi\rangle$ is a Sylow subgroup of $G=\Aut\Pi$, and it is in the centre of its normaliser. By Burnside's transfer theorem $G=K\rtimes\langle\psi\rangle$ with a normal subgroup $K$ of order prime to $23$. Also $C_K(\psi)=1$. Suppose $K\neq1$ and let $p$ be a prime divisor of $|K|$. By coprime action $\psi$ normalises a Sylow $p$-subgroup $P$ of $K$, and it acts on $E=\Omega_1(Z(P))\neq1$, an elementary abelian group, without nontrivial fixed points. So $|E|\equiv1\pmod{23}$, i.e.\ $|E|=p^k$ where $k$ is a multiple of the order of $p$ modulo $23$.
+
+\emph{$p=2$.} Here $11\mid k$. All involutions are elations. If two of them, $\alpha\ne\beta$, commute, then each fixes the centre and the axis of the other, so each centre is on both axes, and $\alpha,\beta$ have the same centre or the same axis. Hence all involutions of $E$ have a common centre or all have a common axis. Up to duality, let $l$ be a common axis; $E$ acts semiregularly on the $576=2^6\cdot9$ points not on $l$, and $|E|\leq2^6$, a contradiction.
+
+\emph{$p>25$.} If $p=601$, then $11\mid k$, as $601\equiv3\pmod{23}$ has order $11$; but a faithful $601$-group on $601$ points has order $601$. Otherwise an element of order $p$ has a fixed point, since $601$ is prime, and it fixes all $25$ lines through each fixed point and dually all points on each fixed line, so it is $1$.
+
+\emph{$3\leq p\leq19$.} The order of $p$ modulo $23$ is $11$ or $22$, so $|E|\geq p^{11}$. A collineation $\neq1$ of $\Pi$ fixes at most $26$ points: the fixed points form a subplane of order at most $4$ (as $m^2\leq24$ by Bruck \cite{Bru}) or all but at most one of them are on a line. As $E$ is abelian, the stabiliser of a point fixes its whole $E$-orbit. An orbit of length $\geq27$ would be regular, and $|E|\leq601<3^{11}$. So all orbits have length at most $25$. Take orbits one after the other until they contain at least $27$ points together. All but the last have lengths $p^{j_1},p^{j_2},\dots$ with $\sum p^{j_i}\leq26$; as $p^j\geq pj$, $\sum j_i\leq26/p$, and the last orbit has length at most $p^2$. The subgroup fixing all these points has index at most $p^{8+2}$ in $E$, so it is not trivial, and fixes at least $27$ points, a contradiction.
+
+So $K=1$ and $G=\langle\psi\rangle$.\qed
+
+\section{The computations}\label{s:programs}
+
+All programs are in the directory \texttt{code/} of the repository. Table~\ref{tab:runs} lists the runs for $n=24$. For each statement there are two programs which do not share code. In Proposition~\ref{p:elation} the two programs also agree on the first index $k$ without solution for all $68{,}882$ representatives. The list of representatives was checked by a third program, which enumerated all $1{,}515{,}283$ starters and verified that the orbits of the representatives are disjoint and cover them.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Statement & Program & Nodes & Result\\
+\midrule
+Prop.~\ref{p:eleven} & \texttt{normalizer-a} & 5{,}445{,}266 & no solution\\
+ & \texttt{normalizer-b} & 401{,}562 & no solution\\
+Prop.~\ref{p:sylow} & \texttt{centralizer-23} & 213{,}944 & no solution\\
+ & \texttt{normalizer-b} (mode \texttt{c4r}) & 213{,}944 & no solution\\
+Prop.~\ref{p:five}, step 1 & \texttt{order5-seeds-a}, \texttt{-b} & & the same $352$ cases\\
+Prop.~\ref{p:five}, step 2 & \texttt{order5-complete}, $100$ cases & 129{,}915{,}680 & no solution\\
+ & \texttt{order5-cnf} + CaDiCaL & & $352$ times unsatisfiable\\
+Prop.~\ref{p:elation} & \texttt{row-search-a} & $1.7\cdot10^{11}$ & no solution, all $68{,}882$\\
+ & \texttt{row-search-b} & & no solution, all $68{,}882$\\
+\bottomrule
+\end{tabular}
+\caption{Runs for $n=24$.}\label{tab:runs}
+\end{table}
+
+\emph{Controls.} The programs for Propositions~\ref{p:eleven} and~\ref{p:sylow} take the order as a parameter, and they find the solutions belonging to $\PG(2,8)$ and $\PG(2,16)$. For Proposition~\ref{p:elation}: among the $2$ representatives for $n=8$ and the $87$ for $n=16$ exactly one each survives all indices $k$, and it belongs to $\PG(2,8)$ and $\PG(2,16)$; for $n=12$ ($5$ representatives) and $n=20$ ($1453$ representatives) none survives. For all pairs (representative, $k$) with $n=16$ and $n=20$ the two programs find the same number of functions $h$. For Proposition~\ref{p:five} the programs were tested on planes of order $8$ (with an element of order $3$ instead of $\tau$) and $19$ (order $5$), where they find $\PG(2,8)$ and $\PG(2,19)$, and on the parameters $n=14$ with an element of order $3$, where there is no plane by the Bruck--Ryser theorem and they find none. Solutions found in the controls were converted to incidence structures and checked to be projective planes (all of them, or a sample where there are many).
+
+The unsatisfiability results of CaDiCaL were not certified by proof files.
+
+\section{Relation to the literature}\label{s:lit}
+We found no paper on collineations of planes of order $24$, no published result that excludes a homology of order $23$ or determines the group, and nothing that contradicts Theorem~\ref{t:main}; the search covered the web and titles in zbMATH, and we had no access to several of the sources below. What is close:
+\begin{itemize}
+\item E.~Kramer \cite{Kra} proved with a computer that a plane of order $20$ has no homology of order $19$. We know this from the review (Zbl 0588.51007).
+\item Jungnickel \cite[Prop.~6.10]{Jun} proves the equivalence of $(C,a)$-transitive planes, $C\notin a$, with generalized conference matrices. The known necessary conditions for $\mathrm{BGW}(25,24,23)$ over $\Z_{23}$ in the survey \cite{JK} are satisfied: Theorem~4.11 there, due to de Launey, would need a divisor of $6$, the squarefree part of $24$, of even order modulo $23$, but $2,3,6$ have order $11$. We could not check the tables of the \emph{Handbook of Combinatorial Designs}.
+\item By Kantor \cite[Thm.~5.12]{Kan} a plane of Lenz--Barlotti type I-4 and order at most $1000$ has prime power order. This concerns three transitive homology groups, not one.
+\item Ionin \cite{Ion} proves that a plane of even order that is $(C,a)$-transitive with an abelian group and in addition transitive for a suitable group of elations has prime power order. We know this from the review (Zbl 1126.51002). Theorem~\ref{t:const} assumes a single elation of order $2$, but that it commutes with the homologies.
+\item The number $1{,}515{,}283$ of starters of $\Z_{23}$ agrees with the published value \cite{OEIS}.
+\end{itemize}
+We have seen Baer's theorem on polarities \cite{BaerPol} only as quoted in later papers; it is used only in the remark after the proof of Theorem~\ref{t:const}.
+
+\section*{Files}
+See \texttt{README.md} and \texttt{code/README.md} in the repository. Most derivations and programs were made by AI (Claude, Anthropic) under the author's direction.
+
+\begin{thebibliography}{99}
+\bibitem{Baer} R.~Baer, Projectivities with fixed points on every line of the plane, \emph{Bull. Amer. Math. Soc.} 52 (1946), 273--286.
+\bibitem{BaerPol} R.~Baer, Polarities in finite projective planes, \emph{Bull. Amer. Math. Soc.} 52 (1946), 77--93.
+\bibitem{Bru} R.~H.~Bruck, Difference sets in a finite group, \emph{Trans. Amer. Math. Soc.} 78 (1955), 464--481.
+\bibitem{HugT} D.~R.~Hughes, Collineations and generalized incidence matrices, \emph{Trans. Amer. Math. Soc.} 86 (1957), 284--296.
+\bibitem{Ion} Y.~J.~Ionin, Generalized conference matrices and projective planes, \emph{European J. Combin.} 28 (2007), 1943--1954.
+\bibitem{Jun} D.~Jungnickel, On automorphism groups of divisible designs, \emph{Canad. J. Math.} 34 (1982), 257--297.
+\bibitem{JK} D.~Jungnickel and H.~Kharaghani, Balanced generalized weighing matrices and their applications, \emph{Le Matematiche} 59 (2004), 225--261.
+\bibitem{Kan} W.~M.~Kantor, Projective planes of type I-4, \emph{Geom. Dedicata} 3 (1974), 335--346.
+\bibitem{Kra} E.~Kramer, On projective planes of order 20, \emph{Rad. Mat.} 1 (1985), 173--177.
+\bibitem{OEIS} OEIS Foundation, \emph{The On-Line Encyclopedia of Integer Sequences}, A006204, \url{https://oeis.org/A006204}.
+\end{thebibliography}
+
+\end{document}
