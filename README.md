@@ -73,3 +73,4 @@ Paper and text: CC BY 4.0 (attribution required). Code: MIT. See [`LICENSE`](LIC
 - D. Jungnickel and H. Kharaghani, Balanced generalized weighing matrices and their applications, *Le Matematiche* 59 (2004), 225–261.
 - W. M. Kantor, Projective planes of type I-4, *Geom. Dedicata* 3 (1974), 335–346.
 - E. Kramer, On projective planes of order 20, *Rad. Mat.* 1 (1985), 173–177.
+- E. Kramer, A new result about projective planes of order 20, *Rad Jugoslav. Akad. Znan. Umjet.* 4 (1985), 31–37 (no group of order 19²·2 for n = 20; the line invariant under the involutory elation has the starter structure of Theorem 1.2 in a special case, worked out by hand).
