@@ -8,10 +8,10 @@ In words: if a plane of order 24 has a rotation-like symmetry of order 23 that f
 
 - **Theorem 1.2** (by hand, for every even order n > 2). Suppose an abelian group H of n − 1 homologies with a common centre and axis commutes with an involutory elation σ. Then in the usual normal form c of the plane, c(u, ρu) is constant, where ρ is the permutation of the axis induced by σ, and after a translation every row of c is a starter of H.
 
-Theorem 1.2 is the new step that makes the last case of Theorem 1.1 small enough: it leaves the 68,882 starters of Z₂₃ up to multiplication, and each of them is excluded by a small search.
+Theorem 1.2 is the step that makes the last case of Theorem 1.1 small enough: it leaves the 68,882 starters of Z₂₃ up to multiplication, and each of them is excluded by a small search.
 
 > **Status.** **Not peer reviewed.** The proof is computer-assisted: four exhaustive searches, each done by two programs, with positive and negative controls (in [`code/`](code/)). The hand arguments were re-derived independently. Results of the SAT solver (the second program for Proposition 4.3) were not certified by proof files.
-> We found no published result on collineations of planes of order 24, but some sources, among them the tables in the *Handbook of Combinatorial Designs*, were not accessible to us (Section 9 of the paper).
+> We found no published result on collineations of planes of order 24 in the literature we searched, but some sources, among them the tables in the *Handbook of Combinatorial Designs*, were not accessible to us (Section 9 of the paper).
 > Most derivations and programs were made by AI (Claude, Anthropic) under the author's direction.
 
 ## Terms
@@ -72,5 +72,5 @@ Paper and text: CC BY 4.0 (attribution required). Code: MIT. See [`LICENSE`](LIC
 - D. Jungnickel, On automorphism groups of divisible designs, *Canad. J. Math.* 34 (1982), 257–297.
 - D. Jungnickel and H. Kharaghani, Balanced generalized weighing matrices and their applications, *Le Matematiche* 59 (2004), 225–261.
 - W. M. Kantor, Projective planes of type I-4, *Geom. Dedicata* 3 (1974), 335–346.
-- E. Kramer, On projective planes of order 20, *Rad. Mat.* 1 (1985), 173–177.
-- E. Kramer, A new result about projective planes of order 20, *Rad Jugoslav. Akad. Znan. Umjet.* 4 (1985), 31–37 (no group of order 19²·2 for n = 20; the line invariant under the involutory elation has the starter structure of Theorem 1.2 in a special case, worked out by hand).
+- E. Kramer, On projective planes of order 20, *Rad. Mat.* 1 (1985), 173–177 (known to us from the zbMATH review).
+- E. Kramer, A new result about projective planes of order 20, *Rad Jugoslav. Akad. Znan. Umjet.* 413, Mat. Znan. 4 (1985), 31–37 (no group of order 19²·2 for n = 20; the line invariant under the involutory elation has the starter structure of Theorem 1.2 in a special case, worked out by hand).
